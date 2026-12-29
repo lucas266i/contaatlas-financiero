@@ -1,1 +1,11 @@
-# contaatlas-financiero
+# ContaAtlas Financiero
+Aplicación estática, local-first, sin API ni registro. Abrir index.html o publicar la carpeta en Vercel; no hay instalación ni compilación. Para desarrollo: python -m http.server 8000.
+- Múltiples expedientes empresa/periodo, almacenamiento local y copia JSON.
+- Modelo XLSX con fórmulas y plantilla sin datos, importador específico para el modelo original de balance y resultados y para la plantilla propia.
+- Ingresos y gastos positivos, contra-activos negativos. Las celdas no informadas se usan como cero solo para cálculos provisionales y se detectan en validaciones.
+- 14 modelos Word editables, PDF por impresión del navegador (seleccionar Guardar como PDF), conversión simplificada de DOCX/XLSX a vista imprimible.
+- Firma manuscrita/imagen local, opt-in al exportar informe. No firma digital criptográfica, validación de identidad ni auditoría.
+- El flujo y patrimonio requieren movimientos reales, no se deducen automáticamente del balance. Estado de cambios en situación financiera complementario.
+- No se incluyen datos de ejemplos originales ni archivos privados. El importador lee valores guardados y advierte sobre fórmulas del modelo original; revisar saldos. Se corrigieron referencias, subtotales y tasas estimadas en el modelo nuevo.
+- Ley 222 de 1995 arts. 36-38, 47: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6739. Los documentos son borradores; revisar marco y requisitos específicos.
+- No admite .doc/.xls ni conserva fielmente todas las imágenes/formatos al convertir. En esos casos usar la exportación nativa de Office/LibreOffice.
