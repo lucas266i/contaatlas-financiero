@@ -20,3 +20,10 @@ Aplicación estática, local-first, sin API ni registro. Para compilar con el le
 - Pega texto o extrae tablas de Word DOCX y texto de PDF mediante PDF.js (Apache 2.0), procesados localmente. El PDF escaneado no tiene OCR.
 - Selecciona periodo histórico, columna y unidades; revisa y confirma cuentas e importes. No deduce detalle a partir de totales: registra los subtotales visibles como referencias separadas.
 - No altera los demás periodos ni los escenarios proyectados. No carga documentos privados al repositorio.
+
+## Estados comparativos en formato contable (v1.3)
+- Dentro de Proyección financiera, carga el histórico por año y por estado, de manera independiente: resultados integrales y situación financiera. Pega texto o carga PDF con texto/DOCX; revisa las cuentas y guarda solo para el escenario comparativo. Se conserva cada año y no se sobrescriben los saldos contables reales. Los documentos escaneados requieren OCR externo.
+- El XLSX abre en las hojas ESTADO DE RESULTADOS y BALANCE GENERAL, con la distribución del modelo original (ERI por secciones, balance de activos frente a pasivo y patrimonio). Incluye ambos años, AV de ambos periodos y variaciones; celdas históricas sin dato quedan en blanco. Subtotales, fórmulas del escenario y capital de trabajo se recalculan.
+- Word y PDF usan el mismo orden, los mismos datos, subtotales y comparaciones, con títulos centrados, valores alineados a la derecha, tablas de ancho fijo y formato oficio vertical para ERI / horizontal para el balance. PDF se obtiene mediante Guardar como PDF del navegador; la disposición puede variar según el controlador de impresión.
+- Capital de trabajo = activo corriente − pasivo corriente; se muestra también para el histórico cuando ambas cuentas están disponibles.
+- Se usan únicamente etiquetas y estructura genéricas del modelo: no se publica ningún dato, firma, documento o identidad del archivo contable original.
