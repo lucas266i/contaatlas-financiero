@@ -27,3 +27,9 @@ Aplicación estática, local-first, sin API ni registro. Para compilar con el le
 - Word y PDF usan el mismo orden, los mismos datos, subtotales y comparaciones, con títulos centrados, valores alineados a la derecha, tablas de ancho fijo y formato oficio vertical para ERI / horizontal para el balance. PDF se obtiene mediante Guardar como PDF del navegador; la disposición puede variar según el controlador de impresión.
 - Capital de trabajo = activo corriente − pasivo corriente; se muestra también para el histórico cuando ambas cuentas están disponibles.
 - Se usan únicamente etiquetas y estructura genéricas del modelo: no se publica ningún dato, firma, documento o identidad del archivo contable original.
+
+## Acceso privado y bóveda (v1.4)
+- Mantener Vercel Authentication en **All Deployments**, sin enlaces de bypass ni invitados. No se reemplaza por un login JavaScript: el control de acceso al sitio es de Vercel.
+- Tras la autenticación Vercel, cada navegador configura su propio usuario y contraseña (mínimo 12 caracteres). El expediente queda cifrado en IndexedDB mediante AES-256-GCM con IV aleatorio por escritura, clave derivada con PBKDF2-SHA256, 600.000 iteraciones y sal aleatoria. No se guarda ni se envía la contraseña. Se migra el almacenamiento local anterior solo después de una escritura cifrada exitosa. Una única pestaña a la vez mediante Web Locks.
+- Bloqueo manual y automático tras 15 minutos de inactividad; cinco intentos fallidos bloquean cinco minutos a nivel de navegador. No es limitación global ni protege ante manipulación del dispositivo; el cifrado permanece. Requiere navegador moderno con HTTPS, IndexedDB y Web Locks. Evita borrar los datos del navegador; no existe recuperación de contraseña.
+- Copias JSON cifradas portables; se pueden restaurar copias antiguas en claro, que se guardan cifradas. Documentos XLSX/DOCX/PDF exportados por el usuario no están cifrados. Una sesión abierta o malware puede leer los datos visibles.
