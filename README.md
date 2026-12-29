@@ -9,3 +9,9 @@ Aplicación estática, local-first, sin API ni registro. Abrir index.html o publ
 - No se incluyen datos de ejemplos originales ni archivos privados. El importador lee valores guardados y advierte sobre fórmulas del modelo original; revisar saldos. Se corrigieron referencias, subtotales y tasas estimadas en el modelo nuevo.
 - Ley 222 de 1995 arts. 36-38, 47: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6739. Los documentos son borradores; revisar marco y requisitos específicos.
 - No admite .doc/.xls ni conserva fielmente todas las imágenes/formatos al convertir. En esos casos usar la exportación nativa de Office/LibreOffice.
+
+## Proyección anual (v1.1)
+- Módulo independiente de los saldos históricos. Dos métodos: ingresos/activos/capital y porcentajes (o monto objetivo de activo corriente); o márgenes, endeudamiento y razón corriente objetivo.
+- Los porcentajes de cada grupo son editables y deben sumar 100%. Distribución acumulada redondeada a miles de COP (configurable a pesos), conservando los subtotales. La provisión de renta del 35% es un supuesto, no una liquidación tributaria.
+- En modo indicadores se deriva el activo total del patrimonio y endeudamiento objetivo, y el activo corriente del pasivo corriente y razón corriente. Si no son compatibles, se bloquea la exportación.
+- Proyecciones XLSX con supuestos, fórmulas, validaciones y comparación con histórico informado; DOCX/PDF sin firmas ni certificaciones. No se altera el saldo histórico y no se usan proyecciones en las certificaciones.
