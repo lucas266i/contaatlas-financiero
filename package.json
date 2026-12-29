@@ -1,1 +1,1 @@
-{"name":"contaatlas-financiero","version":"1.4.1","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node tests/vault.test.mjs && node --test tests/projection-reconcile.test.mjs"},"dependencies":{"pdfjs-dist":"5.6.205"}}
+{"name":"contaatlas-financiero","version":"1.5.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node tests/vault.test.mjs && node --test tests/projection-reconcile.test.mjs tests/server-auth.test.mjs"},"dependencies":{"pdfjs-dist":"5.6.205","@vercel/functions":"4.0.8"}}
