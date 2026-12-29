@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const ctx=vm.createContext({console,structuredClone,Date,TextEncoder,TextDecoder,Blob, safe:String});
 for(const f of ['core.js','projection.js','projection-layout.js'])vm.runInContext(fs.readFileSync(new URL('../'+f,import.meta.url),'utf8'),ctx,{filename:f});
 const run=x=>vm.runInContext(x,ctx);
-run("var company={meta:{actual:'2026',anterior:'2025'},values:{},projectionHistory:{}}; var p=projDefaults(); p.year=2026; Object.assign(p.fields,{revenue:1000000000,assets:100000000,capital:10000000});");
+run("var company={meta:{actual:'2026',anterior:'2025'},values:{},projectionHistory:{}}; var p=projDefaults(); p.mode='pct'; p.year=2026; Object.assign(p.fields,{revenue:1000000000,assets:100000000,capital:10000000});");
 test('fixed goal conflict exposes the exact deficit without modifying any inputs',()=>{
  const r=run('projectionCalculate(company,p)'),d=run('projectionResolution(projectionCalculate(company,p))');
  assert(r.errors.length>0);assert.equal(r.calc.assetBudget,100000000);assert.equal(r.calc.cap,10000000);
