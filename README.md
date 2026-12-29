@@ -33,3 +33,9 @@ Aplicación estática, local-first, sin API ni registro. Para compilar con el le
 - Tras la autenticación Vercel, cada navegador configura su propio usuario y contraseña (mínimo 12 caracteres). El expediente queda cifrado en IndexedDB mediante AES-256-GCM con IV aleatorio por escritura, clave derivada con PBKDF2-SHA256, 600.000 iteraciones y sal aleatoria. No se guarda ni se envía la contraseña. Se migra el almacenamiento local anterior solo después de una escritura cifrada exitosa. Una única pestaña a la vez mediante Web Locks.
 - Bloqueo manual y automático tras 15 minutos de inactividad; cinco intentos fallidos bloquean cinco minutos a nivel de navegador. No es limitación global ni protege ante manipulación del dispositivo; el cifrado permanece. Requiere navegador moderno con HTTPS, IndexedDB y Web Locks. Evita borrar los datos del navegador; no existe recuperación de contraseña.
 - Copias JSON cifradas portables; se pueden restaurar copias antiguas en claro, que se guardan cifradas. Documentos XLSX/DOCX/PDF exportados por el usuario no están cifrados. Una sesión abierta o malware puede leer los datos visibles.
+
+
+## Conciliación del activo fijo (v1.4.1)
+- El activo objetivo y el capital no se incrementan automáticamente. Si el patrimonio inicial más la utilidad proyectada supera ese objetivo, se muestran el desglose exacto, el exceso, la utilidad máxima compatible y el activo mínimo, junto a los datos iniciales.
+- En modo porcentajes, si existen supuestos compatibles, se ofrece una simulación explícita del costo mínimo (en pasos de 0,01 puntos porcentuales) que conserva activo, ingresos y patrimonio inicial. No se aplica sin confirmación; no constituye evidencia de costos reales. Si el patrimonio inicial supera el activo, no se sugiere reducir capital ni forzar una pérdida.
+- Se bloquea la exportación conjunta solo cuando hay supuestos incompatibles. Las distribuciones, ecuación contable y redondeo se verifican antes de exportar.
